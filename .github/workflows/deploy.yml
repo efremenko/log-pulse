@@ -2,14 +2,12 @@ name: Deploy to production
 
 # Деплой LogPulse на VPS Masterhost по SSH (по образцу проекта sov).
 #
-# Пока запускается ТОЛЬКО вручную (workflow_dispatch), потому что требует
-# секретов репозитория VPS_HOST и VPS_SSH_KEY. После того как первый ручной
-# запуск пройдёт успешно, можно включить автодеплой: раскомментировать блок
-# `push` ниже.
+# Запускается при пуше в main (или вручную — workflow_dispatch).
+# Требует секретов репозитория VPS_HOST и VPS_SSH_KEY.
 on:
-  # push:
-  #   branches:
-  #     - main
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 # Не запускаем два деплоя одновременно.
