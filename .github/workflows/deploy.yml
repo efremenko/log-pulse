@@ -1,0 +1,51 @@
+name: Deploy to production
+
+# Деплой LogPulse на VPS Masterhost по SSH (по образцу проекта sov).
+#
+# Пока запускается ТОЛЬКО вручную (workflow_dispatch), потому что требует
+# секретов репозитория VPS_HOST и VPS_SSH_KEY. После того как первый ручной
+# запуск пройдёт успешно, можно включить автодеплой: раскомментировать блок
+# `push` ниже.
+on:
+  # push:
+  #   branches:
+  #     - main
+  workflow_dispatch:
+
+# Не запускаем два деплоя одновременно.
+concurrency:
+  group: deploy-logpulse
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Masterhost VPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: root
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          command_timeout: 30m
+          script: |
+            set -euo pipefail
+
+            echo "==> 1/3. Обновляю код из origin/main"
+            cd /opt/logpulse
+            # Репозиторий публичный: читаем анонимно, без запроса пароля GitHub.
+            git remote set-url origin https://github.com/efremenko/log-pulse.git
+            GIT_TERMINAL_PROMPT=0 git pull --ff-only origin main
+
+            echo "==> 2/3. Пересобираю и перезапускаю контейнер"
+            docker compose -f docker-compose.prod.yml up -d --build
+
+            echo "==> 3/3. Чищу неиспользуемые образы"
+            docker image prune -f
+
+            echo "==> Деплой завершён успешно"
