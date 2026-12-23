@@ -1,0 +1,27 @@
+name: logpulse
+
+services:
+  web:
+    build: .
+    container_name: logpulse-app
+    restart: unless-stopped
+    mem_limit: 640m
+    env_file: [.env]
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      TZ: Europe/Moscow
+      DATABASE_PATH: /app/data/logpulse.sqlite
+      GIGACHAT_CA_CERT_PATH: /app/certs/russian_trusted_root_ca.crt
+    volumes:
+      - logpulse-data:/app/data
+    networks:
+      edge: {}
+
+networks:
+  edge:
+    external: true
+    name: sov_default
+
+volumes:
+  logpulse-data:
