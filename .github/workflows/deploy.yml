@@ -45,7 +45,9 @@ jobs:
             echo "==> 2/3. Пересобираю и перезапускаю контейнер"
             docker compose -f docker-compose.prod.yml up -d --build
 
-            echo "==> 3/3. Чищу неиспользуемые образы"
+            echo "==> 3/3. Чищу неиспользуемые образы и кэш сборки"
             docker image prune -f
+            # Диск на VPS небольшой (20 ГБ) — держим кэш сборки в разумных рамках.
+            docker builder prune -f --keep-storage 1GB
 
             echo "==> Деплой завершён успешно"
