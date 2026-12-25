@@ -14,6 +14,8 @@ export default defineConfig([
     'data/**',
     'playwright-report/**',
     'test-results/**',
+    'docs/.vitepress/cache/**',
+    'docs/.vitepress/dist/**',
   ]),
   {
     rules: {

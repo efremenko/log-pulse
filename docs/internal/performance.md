@@ -1,6 +1,6 @@
 # Производительность (фактические замеры)
 
-Замеры выполнены скриптом [`scripts/measure-performance.ts`](../scripts/measure-performance.ts) командой `pnpm perf:measure` на локальной production-сборке (`next build` + `next start`).
+Замеры выполнены скриптом [`scripts/measure-performance.ts`](../../scripts/measure-performance.ts) командой `pnpm perf:measure` на локальной production-сборке (`next build` + `next start`).
 
 ## 1. Условия замера
 

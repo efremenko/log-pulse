@@ -23,7 +23,10 @@
     "db:reset:demo": "tsx src/infrastructure/db/cli/reset.ts --seed",
     "perf:measure": "tsx scripts/measure-performance.ts",
     "gigachat:check": "tsx scripts/check-gigachat.ts",
-    "vk:peer": "tsx scripts/vk-peer.ts"
+    "vk:peer": "tsx scripts/vk-peer.ts",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
@@ -53,6 +56,7 @@
     "jsdom": "^31.3.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
+    "vitepress": "^1.6.4",
     "vitest": "^5.1.2"
   }
 }
