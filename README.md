@@ -39,7 +39,7 @@ pnpm start                    # http://localhost:3000
 - **Демо-сценарии сбоев** через серверные переменные окружения (`DEMO_*`), чтобы воспроизвести ошибки WMS, LLM, обезличивания и шаблонов.
 - **Опциональные адаптеры LLM:** `openai-compatible` и `gigachat`; по умолчанию используется `demo`.
 - **Тесты:** домен, инфраструктура, приложение, API, компоненты, E2E в Chromium и замеры производительности.
-- **Опциональный ВК-бот** с отчётами о генерациях и расходе токенов.
+- **Опциональный ВК-бот** с отчётами о генерациях и расходе токенов — основа [наблюдаемости и контроля затрат LLM](docs/llm-observability.md).
 
 ## Границы прототипа
 
@@ -98,6 +98,7 @@ docs/                документация внутри репозитори�
   .vitepress/        конфиг сайта документации (base /logpulse/)
   index.md           обзор
   llm-safety.md      безопасность и отказоустойчивость LLM
+  llm-observability.md наблюдаемость и контроль затрат LLM
   prototype-scope.md границы прототипа
   user-validation.md план пользовательской валидации
   tz.md              техническое задание
@@ -118,6 +119,7 @@ tests/               unit, integration, API, компонентные и E2E-т�
 
 - [`docs/index.md`](docs/index.md) — обзор.
 - [`docs/llm-safety.md`](docs/llm-safety.md) — безопасность и отказоустойчивость LLM.
+- [`docs/llm-observability.md`](docs/llm-observability.md) — наблюдаемость и контроль затрат LLM (учёт токенов через ВК-бот).
 - [`docs/prototype-scope.md`](docs/prototype-scope.md) — границы прототипа.
 - [`docs/user-validation.md`](docs/user-validation.md) — план пользовательской валидации.
 - [`docs/tz.md`](docs/tz.md) — техническое задание (v1.1).

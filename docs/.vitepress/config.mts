@@ -38,6 +38,7 @@ export default defineConfig({
     nav: [
       { text: 'Главная', link: '/' },
       { text: 'LLM safety', link: '/llm-safety' },
+      { text: 'Наблюдаемость и затраты', link: '/llm-observability' },
       { text: 'Прототип', link: '/prototype-scope' },
       { text: 'Валидация', link: '/user-validation' },
       {
@@ -56,6 +57,7 @@ export default defineConfig({
         items: [
           { text: 'Обзор', link: '/' },
           { text: 'Безопасность и отказоустойчивость LLM', link: '/llm-safety' },
+          { text: 'Наблюдаемость и контроль затрат LLM', link: '/llm-observability' },
           { text: 'Границы прототипа', link: '/prototype-scope' },
           { text: 'План пользовательской валидации', link: '/user-validation' }
         ]
