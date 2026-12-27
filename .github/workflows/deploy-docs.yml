@@ -54,8 +54,8 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
 
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes root@"$SSH_HOST" \
-            "mkdir -p /opt/sov/docs-site/dist/logpulse"
+            "mkdir -p /opt/infra/docs-site/dist/logpulse"
 
           rsync -az --delete --exclude '.DS_Store' --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
-            docs/.vitepress/dist/ root@"$SSH_HOST":/opt/sov/docs-site/dist/logpulse/
+            docs/.vitepress/dist/ root@"$SSH_HOST":/opt/infra/docs-site/dist/logpulse/
