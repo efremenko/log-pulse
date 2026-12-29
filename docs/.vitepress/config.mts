@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { plantumlPlugin } from './plantuml'
 
 // Документация LogPulse внутри репозитория проекта.
 //
@@ -19,6 +20,11 @@ export default defineConfig({
   srcExclude: ['internal/**'],
   cleanUrls: true,
   lastUpdated: false,
+  markdown: {
+    config(md) {
+      md.use(plantumlPlugin)
+    }
+  },
   // Строгий запрет индексации: мета-тег на каждой странице.
   head: [
     ['meta', { name: 'robots', content: 'noindex, nofollow, noarchive' }],
@@ -41,6 +47,7 @@ export default defineConfig({
       { text: 'Наблюдаемость и затраты', link: '/llm-observability' },
       { text: 'Прототип', link: '/prototype-scope' },
       { text: 'Валидация', link: '/user-validation' },
+      { text: 'Интеграции', link: '/integrations/logpulse-gigachat' },
       {
         text: 'Исходные материалы',
         items: [
@@ -60,6 +67,13 @@ export default defineConfig({
           { text: 'Наблюдаемость и контроль затрат LLM', link: '/llm-observability' },
           { text: 'Границы прототипа', link: '/prototype-scope' },
           { text: 'План пользовательской валидации', link: '/user-validation' }
+        ]
+      },
+      {
+        text: 'Интеграции',
+        collapsed: false,
+        items: [
+          { text: 'LogPulse и GigaChat API', link: '/integrations/logpulse-gigachat' }
         ]
       },
       {
